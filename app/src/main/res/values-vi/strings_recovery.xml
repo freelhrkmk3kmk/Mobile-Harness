@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recovery_title">Mobile Harness không thể khởi động đúng cách</string>
+    <string name="recovery_body">Ứng dụng đã đóng hoặc bị treo nhiều lần khi khởi động. Các dự án, tệp, khóa API và môi trường Linux của bạn vẫn còn trên điện thoại này.</string>
+    <string name="recovery_try_again">Thử lại</string>
+    <string name="recovery_hide_chats">Khởi động không kèm lịch sử trò chuyện</string>
+    <string name="recovery_hide_chats_help">Di chuyển các bản ghi trò chuyện đã lưu vào thư mục khôi phục bên trong ứng dụng (không có gì bị xóa). Hãy dùng tùy chọn này nếu ứng dụng vẫn lỗi sau khi Thử lại.</string>
+    <string name="recovery_chats_moved">Đã di chuyển lịch sử trò chuyện sang %1$s</string>
+    <string name="recovery_chats_nothing">Không có lịch sử trò chuyện để di chuyển</string>
+    <string name="recovery_copy_details">Sao chép chi tiết lỗi</string>
+    <string name="recovery_copied">Đã sao chép chi tiết lỗi. Vui lòng dán chúng vào một issue trên GitHub.</string>
+</resources>

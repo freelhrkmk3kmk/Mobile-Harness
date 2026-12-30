@@ -2614,6 +2614,8 @@ private fun RootScreenHost(
                     onValidateProvider = viewModel::validateProvider,
                     onSetThemeMode = viewModel::setThemeMode,
                     onSetLanguage = viewModel::setLanguage,
+                    onSetReplaceSystemPrompt = viewModel::setReplaceSystemPrompt,
+                    onSetCustomSystemPrompt = viewModel::setCustomSystemPrompt,
                     onPing = viewModel::pingApi,
                     onClearTerminal = viewModel::clearTerminal,
                     getSavedApiKey = viewModel::getSavedApiKey,
@@ -3112,6 +3114,7 @@ private fun providerTitleResource(provider: ProviderKind): Int = when (provider)
     ProviderKind.OPENCODE_ZEN -> R.string.provider_title_opencode
     ProviderKind.OPENCODE_GO -> R.string.provider_title_opencode_go
     ProviderKind.NVIDIA_NIM -> R.string.provider_title_nvidia
+    ProviderKind.KILO_FREE -> R.string.provider_title_kilo_free
     ProviderKind.CUSTOM -> R.string.provider_title_custom
 }
 
@@ -3125,6 +3128,7 @@ private fun providerSubtitleResource(provider: ProviderKind): Int = when (provid
     ProviderKind.OPENCODE_ZEN -> R.string.provider_subtitle_opencode
     ProviderKind.OPENCODE_GO -> R.string.provider_subtitle_opencode_go
     ProviderKind.NVIDIA_NIM -> R.string.provider_subtitle_nvidia
+    ProviderKind.KILO_FREE -> R.string.provider_subtitle_kilo_free
 }
 
 @Composable
@@ -3142,6 +3146,7 @@ private fun ProviderChoiceRow(
         ProviderKind.OPENCODE_ZEN -> Color(0xFF22C55E)
         ProviderKind.OPENCODE_GO -> Color(0xFF0EA5E9)
         ProviderKind.NVIDIA_NIM -> Color(0xFF76B900)
+        ProviderKind.KILO_FREE -> Color(0xFF10B981)
         ProviderKind.CUSTOM -> PocketOrange
     }
     val mark = when (provider) {
@@ -3153,6 +3158,7 @@ private fun ProviderChoiceRow(
         ProviderKind.OPENCODE_ZEN -> "Z"
         ProviderKind.OPENCODE_GO -> "GO"
         ProviderKind.NVIDIA_NIM -> "NV"
+        ProviderKind.KILO_FREE -> "KF"
         ProviderKind.CUSTOM -> "<>"
     }
 
@@ -3257,7 +3263,7 @@ private fun ProviderCredentialsStep(
     var modelSearch by rememberSaveable { mutableStateOf("") }
     val modelSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     // Custom API servers that are self-hosted (llama.cpp, LM Studio…) often need no key.
-    val hasKey = apiKey.isNotBlank() || hasStoredSecret || provider == ProviderKind.CUSTOM
+    val hasKey = apiKey.isNotBlank() || hasStoredSecret || provider == ProviderKind.CUSTOM || provider == ProviderKind.KILO_FREE
     val filteredModels = remember(models, modelSearch) {
         val query = modelSearch.trim()
         if (query.isEmpty()) models else models.filter {

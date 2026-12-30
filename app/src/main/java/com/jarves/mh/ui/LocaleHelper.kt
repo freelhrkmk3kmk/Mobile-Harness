@@ -54,7 +54,7 @@ object LocaleHelper {
 object AppStrings {
     fun languageCode(context: Context): String =
         context.getSharedPreferences("pocket_preferences", Context.MODE_PRIVATE)
-            .getString("language_code", "system") ?: "system"
+            .getString("language_code", "vi") ?: "vi"
 
     fun context(context: Context): Context = LocaleHelper.applyLanguage(context, languageCode(context))
 

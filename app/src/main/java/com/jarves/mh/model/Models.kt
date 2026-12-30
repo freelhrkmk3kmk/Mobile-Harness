@@ -50,6 +50,15 @@ enum class ProviderKind(
         fixedBaseUrl = true,
         fixedProtocol = true,
     ),
+    KILO_FREE(
+        "Kilo Free (14 models)",
+        "Free models via Kilo Gateway (no key required)",
+        ProviderProtocol.OPENAI_CHAT,
+        "https://api.kilo.ai/api/gateway",
+        "kilo-auto/free",
+        fixedBaseUrl = true,
+        fixedProtocol = true,
+    ),
     CUSTOM("Custom API", "Anthropic-compatible endpoint", ProviderProtocol.ANTHROPIC_GATEWAY, "", "", true),
 }
 
@@ -97,6 +106,7 @@ val DEEPSEEK_HARNESS_PROVIDERS: Set<ProviderKind> = setOf(
     ProviderKind.LLM_ROUTER,
     ProviderKind.KIMI,
     ProviderKind.NVIDIA_NIM,
+    ProviderKind.KILO_FREE,
     ProviderKind.OPENCODE_GO,
     ProviderKind.CUSTOM,
 )
@@ -105,13 +115,14 @@ val DSH_PROTOCOL_PROVIDERS: Set<ProviderKind> = setOf(
     ProviderKind.KIMI,
     ProviderKind.OPENCODE_ZEN,
     ProviderKind.NVIDIA_NIM,
+    ProviderKind.KILO_FREE,
     ProviderKind.CUSTOM,
 )
 
 fun defaultDshApiForProvider(kind: ProviderKind): String = when (kind) {
     ProviderKind.OPENCODE_ZEN -> "openai-responses"
     ProviderKind.OPENCODE_GO -> "anthropic-messages"
-    ProviderKind.NVIDIA_NIM -> "openai-completions"
+    ProviderKind.NVIDIA_NIM, ProviderKind.KILO_FREE -> "openai-completions"
     else -> "anthropic-messages"
 }
 

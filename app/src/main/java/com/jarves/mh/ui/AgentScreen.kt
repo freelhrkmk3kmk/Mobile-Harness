@@ -2277,6 +2277,22 @@ private fun defaultModelsForProvider(kind: ProviderKind, context: android.conten
     ProviderKind.NVIDIA_NIM -> listOf(
         DiscoveredModel(ProviderKind.NVIDIA_NIM.defaultModel, "Qwen 2.5 Coder 32B"),
     )
+    ProviderKind.KILO_FREE -> listOf(
+        DiscoveredModel("kilo-auto/free", "Kilo Auto Free", true),
+        DiscoveredModel("openrouter/free", "OpenRouter Free", true),
+        DiscoveredModel("nvidia/nemotron-3.5-super-vl:free", "Nemotron 3.5 Super VL", true),
+        DiscoveredModel("nvidia/nemotron-3.5-lightning:free", "Nemotron 3.5 Lightning", true),
+        DiscoveredModel("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "Nemotron 3 Nano Omni 30B", true),
+        DiscoveredModel("prime-intellect/intellect-4:free", "Intellect 4", true),
+        DiscoveredModel("upstage/solar-mini-4-5-free", "Solar Mini 4.5", true),
+        DiscoveredModel("recursive/flint-v1.1:free", "Recursive Flint v1.1", true),
+        DiscoveredModel("~recursive/flint-latest:free", "Recursive Flint Latest", true),
+        DiscoveredModel("scaledown/toolcall:free", "ScaleDown ToolCall", true),
+        DiscoveredModel("liquid/lfm-3-1.7b:free", "Liquid LFM 3 1.7B", true),
+        DiscoveredModel("particle-ai/particle-1:free", "Particle 1", true),
+        DiscoveredModel("reflection/beam-contributor", "Beam Contributor", true),
+        DiscoveredModel("stealth/glyph-cluster", "Glyph Cluster", true),
+    )
     ProviderKind.ANTHROPIC -> listOf(
         DiscoveredModel("claude-3-7-sonnet-20250219", "Claude 3.7 Sonnet (Hybrid)"),
         DiscoveredModel("claude-3-5-sonnet-20241022", "Claude 3.5 Sonnet v2"),

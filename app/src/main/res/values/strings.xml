@@ -385,4 +385,17 @@
     <string name="diagnostics_inactive_stopped">Inactive processes stopped</string>
     <string name="diagnostics_cache_busy">Wait for active work to finish before clearing output</string>
     <string name="diagnostics_cache_cleared">Disposable runtime output cleared</string>
+    <string name="provider_title_kilo_free">Kilo Free (14 models)</string>
+    <string name="provider_subtitle_kilo_free">Free models via Kilo Gateway (no API key)</string>
+    <string name="st_sys_prompt_title">System Prompt</string>
+    <string name="st_sys_prompt_blank">Blank (default prompt removed)</string>
+    <string name="st_sys_prompt_custom">Using custom prompt</string>
+    <string name="st_sys_prompt_default">Using app default prompt</string>
+    <string name="st_sys_prompt_replace_label">Replace default prompt</string>
+    <string name="st_sys_prompt_replace_hint">When on and the box below is empty, no default system prompt is sent.</string>
+    <string name="st_sys_prompt_field_label">Custom prompt</string>
+    <string name="st_sys_prompt_field_hint">Leave blank for completely empty prompt…</string>
+    <string name="st_sys_prompt_clear">Clear blank</string>
+    <string name="st_sys_prompt_save">Save</string>
+    <string name="st_sys_prompt_saved">System prompt saved.</string>
 </resources>

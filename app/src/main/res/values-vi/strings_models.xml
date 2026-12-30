@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Display labels for model enums and related UI (ui/ModelLabels.kt). -->
+<resources>
+    <string name="md_stack_web_label">Web (JavaScript / TypeScript)</string>
+    <string name="md_stack_python_label">Python</string>
+    <string name="md_stack_android_label">Android (Java / Kotlin)</string>
+    <string name="md_stack_cpp_label">C / C++</string>
+    <string name="md_stack_php_label">PHP</string>
+    <string name="md_stack_web_description">Trang web và ứng dụng web với HTML, CSS và các framework JS.</string>
+    <string name="md_stack_python_description">Kịch bản, tự động hóa, xử lý dữ liệu và backend Python.</string>
+    <string name="md_stack_android_description">Xây dựng dự án ứng dụng Android và cài đặt trực tiếp trên điện thoại này.</string>
+    <string name="md_stack_cpp_description">Chương trình biên dịch tốc độ cao, thuật toán và mã hệ thống.</string>
+    <string name="md_stack_php_description">Trang web và ứng dụng với PHP — trang web truyền thống và dự án Laravel.</string>
+    <string name="md_stack_web_installs">Node.js và npm (đã tích hợp sẵn)</string>
+    <string name="md_stack_python_installs">python3, pip, venv và các công cụ build</string>
+    <string name="md_stack_android_installs">JDK 17, ARM64 Android SDK 36, Build Tools 35, Gradle 8.14.3 và bộ nhớ đệm Maven ngoại tuyến</string>
+    <string name="md_stack_cpp_installs">gcc, g++, make, cmake, gdb</string>
+    <string name="md_stack_php_installs">php-cli, các tiện ích mở rộng phổ biến và Composer</string>
+    <string name="md_time_just_now">Vừa xong</string>
+    <string name="md_time_minutes_ago">%1$d phút trước</string>
+    <string name="md_time_hours_ago">%1$d giờ trước</string>
+    <string name="md_time_yesterday">Hôm qua</string>
+    <string name="md_time_days_ago">%1$d ngày trước</string>
+    <string name="md_model_default">Mặc định của %1$s (%2$s)</string>
+    <string name="md_model_opencode_default">Mặc định của OpenCode Zen</string>
+    <string name="md_activity_permission_denied">Quyền bị từ chối</string>
+    <string name="md_reason_stopped_by_user">Đã bị người dùng dừng</string>
+    <string name="md_reason_no_api_key">Chưa lưu khóa API cho %1$s.</string>
+    <string name="md_reason_no_claude_token">Chưa lưu mã thông báo đăng ký Claude. Hãy thêm trong Agent → Nhà cung cấp AI.</string>
+    <string name="md_reason_dsh_not_installed">Chưa cài đặt DeepSeek Harness. Hãy mở Cài đặt → Agent lập trình để cài đặt.</string>
+    <string name="md_reason_antigravity_not_installed">Chưa cài đặt Antigravity CLI. Hãy mở Cài đặt → Agent lập trình để cài đặt.</string>
+    <string name="md_chat_title_attachments">Xem lại các tệp đã đính kèm</string>
+    <string name="md_reason_user_not_found">Không tìm thấy người dùng. Hãy kiểm tra khóa API và tài khoản nhà cung cấp.</string>
+    <string name="md_reason_key_rejected">Nhà cung cấp đã từ chối khóa API đã lưu.</string>
+    <string name="md_reason_verification_failed">Xác minh môi trường chạy thất bại. Không có mã chưa xác minh nào được thực thi.</string>
+    <string name="md_reason_claude_could_not_start">Không thể khởi động môi trường chạy Claude Code thực.</string>
+    <string name="md_reason_claude_reported_error">Claude Code đã báo lỗi</string>
+    <string name="md_reason_agent_exit_code">%1$s đã dừng với mã thoát %2$d</string>
+    <string name="md_reason_antigravity_exit_code">Antigravity đã thoát với mã %1$d</string>
+    <string name="md_reason_antigravity_signin">Antigravity cần đăng nhập Google. Hãy mở Cài đặt → Agent lập trình.</string>
+    <string name="md_reason_antigravity_no_credits">Tài khoản Antigravity của bạn đã hết tín dụng. Hãy kiểm tra gói tài khoản hoặc chờ tín dụng được đặt lại.</string>
+    <string name="md_reason_antigravity_time_limit">Antigravity đã đạt giới hạn tác vụ 60 phút. Các tệp của bạn vẫn được giữ nguyên.</string>
+    <string name="md_reason_antigravity_model_unavailable">Mô hình Antigravity đã chọn không khả dụng. Hãy làm mới danh sách mô hình trong Cài đặt.</string>
+    <string name="md_reason_antigravity_failed">Antigravity không thể hoàn tất tác vụ.</string>
+    <string name="md_reason_antigravity_cli_missing_short">Chưa cài đặt Antigravity CLI.</string>
+    <string name="md_reason_dsh_stopped_before_prompt">DeepSeek Harness đã dừng trước khi xử lý câu lệnh</string>
+    <string name="md_reason_dsh_no_key">Không có khóa API nào được gửi tới DeepSeek Harness. Hãy lưu lại khóa nhà cung cấp trong Cài đặt.</string>
+    <string name="md_reason_dsh_could_not_start">Không thể khởi động DeepSeek Harness.</string>
+    <string name="md_reason_dsh_unspecified">DeepSeek Harness đã báo một lỗi không xác định</string>
+    <string name="md_reason_dsh_turn_failed">Lượt chạy DeepSeek Harness thất bại</string>
+    <string name="md_reason_dsh_blocked">DeepSeek Harness đã bị chặn nên không thể hoàn tất tác vụ</string>
+    <string name="md_tool_failed">Công cụ thất bại</string>
+    <string name="md_tool_completed_successfully">Hoàn tất thành công</string>
+</resources>

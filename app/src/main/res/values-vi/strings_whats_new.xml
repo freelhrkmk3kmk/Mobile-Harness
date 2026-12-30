@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_title">Có gì mới</string>
+    <string name="whats_new_version">Phiên bản %1$s</string>
+    <string name="whats_new_open_backup">Mở Sao lưu &amp; Khôi phục</string>
+    <string name="whats_new_got_it">Đã hiểu</string>
+    <!-- Update for every release; shown once after the app is updated. -->
+    <string-array name="whats_new_items">
+        <item>Phân tích tệp bằng REA ngay trên điện thoại từ thẻ Tệp. Quá trình thiết lập sẽ tải công cụ một lần.</item>
+        <item>Antigravity cài đặt hoặc nâng cấp lên CLI 1.5.20 và làm mới các mô hình khả dụng cho tài khoản Google của bạn.</item>
+        <item>Claude Code hỗ trợ HTTP headers tùy chỉnh và WebSearch. Đọc tệp nhật ký không còn gây báo lỗi khóa API sai.</item>
+        <item>Bản cập nhật này cũng cải thiện khôi phục phiên DeepSeek, tải xuống runtime và ký APK.</item>
+    </string-array>
+</resources>

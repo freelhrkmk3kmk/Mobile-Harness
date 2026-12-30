@@ -304,7 +304,9 @@ data class AppUiState(
     val provider: ProviderProfile = ProviderProfile(ProviderKind.ANTHROPIC),
     val activeApiKeyName: String? = null,
     val themeMode: com.jarves.mh.ui.theme.AppThemeMode = com.jarves.mh.ui.theme.AppThemeMode.DARK,
-    val languageCode: String = "system",
+    val languageCode: String = "vi",
+    val replaceSystemPrompt: Boolean = true,
+    val customSystemPrompt: String = "",
     val apiPingStatus: ApiPingStatus = ApiPingStatus.IDLE,
     val apiPingMessage: String? = null,
     val projects: List<Project> = emptyList(),
@@ -525,6 +527,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             themeMode = runCatching { com.jarves.mh.ui.theme.AppThemeMode.valueOf(preferences.themeMode.uppercase()) }
                 .getOrDefault(com.jarves.mh.ui.theme.AppThemeMode.DARK),
             languageCode = preferences.languageCode,
+            replaceSystemPrompt = preferences.replaceSystemPrompt,
+            customSystemPrompt = preferences.customSystemPrompt,
             projects = preferences.loadProjects(),
             githubAuthStatus = GitHubAuthStatus.DISCONNECTED,
             githubLogin = preferences.githubLogin.takeIf(String::isNotBlank),
@@ -2130,6 +2134,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setLanguage(code: String) {
         preferences.languageCode = code
         _state.update { it.copy(languageCode = code) }
+    }
+
+    fun setReplaceSystemPrompt(enabled: Boolean) {
+        preferences.replaceSystemPrompt = enabled
+        _state.update { it.copy(replaceSystemPrompt = enabled) }
+    }
+
+    fun setCustomSystemPrompt(prompt: String) {
+        preferences.customSystemPrompt = prompt
+        _state.update { it.copy(customSystemPrompt = prompt) }
     }
 
     fun finishInitialLanguageSetup() {

@@ -65,6 +65,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -114,7 +115,7 @@ import com.jarves.mh.ui.theme.AppThemeMode
 import com.jarves.mh.ui.theme.PocketOrange
 import kotlinx.coroutines.launch
 
-private enum class SettingsSection { APPEARANCE, LANGUAGE, TOOLS, RUNTIME, DIAGNOSTICS, BACKUP, UPDATE_CHANNEL }
+private enum class SettingsSection { SYSTEM_PROMPT, APPEARANCE, LANGUAGE, TOOLS, RUNTIME, DIAGNOSTICS, BACKUP, UPDATE_CHANNEL }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -125,6 +126,8 @@ fun SettingsScreen(
     onValidateProvider: suspend (ProviderProfile, String, List<DiscoveredModel>) -> ConnectionValidation,
     onSetThemeMode: (AppThemeMode) -> Unit,
     onSetLanguage: (String) -> Unit = {},
+    onSetReplaceSystemPrompt: (Boolean) -> Unit = {},
+    onSetCustomSystemPrompt: (String) -> Unit = {},
     onPing: () -> Unit,
     onClearTerminal: () -> Unit,
     getSavedApiKey: (ProviderKind) -> String,
@@ -226,6 +229,96 @@ fun SettingsScreen(
             contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item {
+                var promptDraft by rememberSaveable(state.customSystemPrompt) { mutableStateOf(state.customSystemPrompt) }
+                var promptSaved by remember { mutableStateOf(false) }
+                val statusSubtitle = when {
+                    state.replaceSystemPrompt && state.customSystemPrompt.isBlank() -> stringResource(R.string.st_sys_prompt_blank)
+                    state.replaceSystemPrompt -> stringResource(R.string.st_sys_prompt_custom)
+                    else -> stringResource(R.string.st_sys_prompt_default)
+                }
+                SettingsAccordion(
+                    title = stringResource(R.string.st_sys_prompt_title),
+                    subtitle = statusSubtitle,
+                    icon = Icons.Default.SmartToy,
+                    expanded = expanded == SettingsSection.SYSTEM_PROMPT,
+                    onClick = { toggle(SettingsSection.SYSTEM_PROMPT) },
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.st_sys_prompt_replace_label),
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 14.sp,
+                            )
+                            Text(
+                                text = stringResource(R.string.st_sys_prompt_replace_hint),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Switch(
+                            checked = state.replaceSystemPrompt,
+                            onCheckedChange = {
+                                onSetReplaceSystemPrompt(it)
+                                promptSaved = false
+                            },
+                        )
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = promptDraft,
+                        onValueChange = {
+                            promptDraft = it
+                            promptSaved = false
+                        },
+                        label = { Text(stringResource(R.string.st_sys_prompt_field_label)) },
+                        placeholder = { Text(stringResource(R.string.st_sys_prompt_field_hint)) },
+                        minLines = 3,
+                        maxLines = 8,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        OutlinedButton(
+                            onClick = {
+                                promptDraft = ""
+                                onSetCustomSystemPrompt("")
+                                onSetReplaceSystemPrompt(true)
+                                promptSaved = true
+                            },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(stringResource(R.string.st_sys_prompt_clear))
+                        }
+                        Button(
+                            onClick = {
+                                onSetCustomSystemPrompt(promptDraft.trim())
+                                promptSaved = true
+                            },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(stringResource(R.string.st_sys_prompt_save))
+                        }
+                    }
+                    if (promptSaved) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = stringResource(R.string.st_sys_prompt_saved),
+                            fontSize = 12.sp,
+                            color = PocketOrange,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                }
+            }
             item {
                 SettingsAccordion(
                     title = stringResource(R.string.skills_title),

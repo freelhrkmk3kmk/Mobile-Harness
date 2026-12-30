@@ -189,7 +189,7 @@ class ProviderApiClient(private val context: Context? = null) {
                 readTimeout = readTimeoutMs
                 setRequestProperty("Accept", "application/json")
                 setRequestProperty("Content-Type", "application/json")
-                if (apiKey.isNotBlank()) {
+                if (apiKey.isNotBlank() && !endpoint.contains("api.kilo.ai", ignoreCase = true)) {
                     setRequestProperty("Authorization", "Bearer $apiKey")
                 }
                 if (endpoint.startsWith("https://opencode.ai/zen/")) {

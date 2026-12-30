@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mcp_settings_summary">Kết nối công cụ với các tác nhân lập trình của bạn</string>
+    <string name="mcp_add_server">Thêm máy chủ</string>
+    <string name="mcp_import_json">Nhập MCP JSON</string>
+    <string name="mcp_edit_server">Chỉnh sửa máy chủ</string>
+    <string name="mcp_remove_server">Xóa máy chủ</string>
+    <string name="mcp_remove_confirm">Xóa %1$s khỏi các máy chủ MCP của bạn?</string>
+    <string name="mcp_empty_list">Chưa thêm máy chủ MCP nào.</string>
+    <string name="mcp_operation_failed">Không thể hoàn tất thao tác MCP.</string>
+    <string name="mcp_connection_test">Kiểm tra kết nối</string>
+    <string name="mcp_testing">Đang kiểm tra…</string>
+    <string name="mcp_tools_found">Đã kết nối · tìm thấy %1$d công cụ</string>
+    <string name="mcp_server_options">Tùy chọn cho %1$s</string>
+    <string name="mcp_remote_http">HTTP từ xa</string>
+    <string name="mcp_local_stdio">Lệnh cục bộ</string>
+    <string name="mcp_legacy_transport">Cấu hình Claude Code</string>
+    <string name="mcp_server_name">Tên máy chủ</string>
+    <string name="mcp_endpoint">URL điểm cuối MCP</string>
+    <string name="mcp_bearer">Bearer token (tùy chọn)</string>
+    <string name="mcp_command">Tệp thực thi hoặc lệnh</string>
+    <string name="mcp_args">Tham số (mỗi dòng một tham số)</string>
+    <string name="mcp_enable_for">Bật cho</string>
+    <string name="mcp_advanced">Cài đặt nâng cao</string>
+    <string name="mcp_headers">HTTP headers (JSON)</string>
+    <string name="mcp_environment">Biến môi trường (JSON)</string>
+    <string name="mcp_json_label">Cấu hình MCP dạng JSON</string>
+</resources>

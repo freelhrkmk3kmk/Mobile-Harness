@@ -140,8 +140,16 @@ class AppPreferences(private val context: Context) {
         set(value) { preferences.edit().putString("theme_mode", value).apply() }
 
     var languageCode: String
-        get() = preferences.getString("language_code", "system") ?: "system"
+        get() = preferences.getString("language_code", "vi") ?: "vi"
         set(value) { preferences.edit().putString("language_code", value).apply() }
+
+    var replaceSystemPrompt: Boolean
+        get() = preferences.getBoolean("replace_system_prompt", true)
+        set(value) { preferences.edit().putBoolean("replace_system_prompt", value).apply() }
+
+    var customSystemPrompt: String
+        get() = preferences.getString("custom_system_prompt", "") ?: ""
+        set(value) { preferences.edit().putString("custom_system_prompt", value).apply() }
 
     var legacySeededCredentialRemoved: Boolean
         get() = preferences.getBoolean("legacy_seeded_credential_removed", false)
